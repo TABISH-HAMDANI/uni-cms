@@ -39,3 +39,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# docs — kept local only, never pushed (audit notes, schema docs, design-token
+# reference all live here; nothing under this rule should reach GitHub)
+*.md
+
+# database — schema, RLS policies and seed data are local-only
+/supabase/
+
+# local-only assets: not meant for the public repo
+/public/Full page website launch.pdf
+/UniCMS Landing (standalone).html

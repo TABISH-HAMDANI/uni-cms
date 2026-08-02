@@ -1,0 +1,155 @@
+/* ═══════════════════════════════════════════════════════════════
+   UniCMS design tokens — the single runtime source of truth.
+
+   Imported by src/app/globals.css. Everything here is a *primitive*:
+   a raw value plus its Tailwind mapping. Composite recipes (buttons,
+   cards, tab chips) are documented in ./recipes.md, and expressive
+   utilities (.display, .animate-*, .lift) live in globals.css.
+
+   Add a value here first, map it under @theme inline, then document
+   it in the matching markdown file in this folder. Never inline a raw
+   hex, font stack or easing curve at the point of use.
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Grounds — warm paper, three tiers of lift above it */
+  --paper: #f4f2ed;
+  --paper-alt: #efede7;
+  --surface: #fbfaf7;
+  --surface-alt: #f1efea;
+  --surface-sub: #f7f5f1;
+
+  /* The one ground that is not warm: an editable form control. A field
+     reads as a hole punched in the paper, so it stays pure white rather
+     than stepping up the surface tiers like a card does. */
+  --field: #ffffff;
+
+  /* Ink — cool near-black against the warm ground */
+  --ink: #101317;
+  --ink-soft: #3a4149;
+  --muted: #6b7378;
+
+  /* Hairlines — tinted from ink so they sit on any of the light grounds */
+  --rule: rgba(16, 19, 23, 0.12);
+  --rule-soft: rgba(16, 19, 23, 0.08);
+  --rule-strong: rgba(16, 19, 23, 0.18);
+
+  /* Accent */
+  --brick: #8c2f27;
+  --brick-strong: #6e241e;
+  --brick-soft: #f0e2de;
+  --brick-line: rgba(140, 47, 39, 0.24);
+
+  /* Night bands */
+  --night: #101317;
+  --night-surface: #171e24;
+  --night-panel: #141a20;
+  --night-deep: #10161b;
+  --night-rule: rgba(244, 242, 237, 0.14);
+  --night-rule-strong: rgba(244, 242, 237, 0.28);
+  --night-ink: #f4f2ed;
+  --night-soft: rgba(244, 242, 237, 0.64);
+  --night-muted: rgba(244, 242, 237, 0.45);
+  --night-brick: #c9705f;
+
+  /* Controls */
+  --btn: #101317;
+  --btn-hover: #262d34;
+  --btn-ink: #f4f2ed;
+
+  /* Semantic status — separate from the brick accent */
+  --good: #2f5a41;
+  --good-soft: #e2ede5;
+  --good-line: rgba(47, 90, 65, 0.25);
+  --status: #3f6b4f;
+  --warn: #7a5a18;
+  --warn-soft: #f3ead4;
+  --warn-line: rgba(122, 90, 24, 0.25);
+
+  /* Data visualisation — neutral slate series colour; the brick accent
+     is reserved for the one bar worth acting on */
+  --chart-bar: #2e4a5b;
+  --chart-alt-a: #4b5f52;
+  --chart-alt-b: #6b5a7a;
+  --chart-amber: #d9b24c;
+
+  /* Elevation — the only three shadows in the system. Named `--elev-*`
+     here because `--shadow-*` is Tailwind's own theme namespace, mapped
+     below. Shadow colour is always ink at low alpha, never black. */
+  --elev-chip: 0 1px 2px rgba(16, 19, 23, 0.06);
+  --elev-pop: 0 24px 60px -30px rgba(16, 19, 23, 0.35);
+  --elev-marker: inset 2px 0 0 var(--brick);
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* The marketing site is a single, fixed light theme — the warm paper
+   ground, brick accent and two dark bands are the identity, so the
+   tokens above are deliberately NOT flipped by prefers-color-scheme.
+   The dashboard shell keeps its own --background / --foreground. */
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-alt: var(--paper-alt);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-surface-sub: var(--surface-sub);
+  --color-field: var(--field);
+
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+
+  --color-rule: var(--rule);
+  --color-rule-soft: var(--rule-soft);
+  --color-rule-strong: var(--rule-strong);
+
+  --color-brick: var(--brick);
+  --color-brick-strong: var(--brick-strong);
+  --color-brick-soft: var(--brick-soft);
+  --color-brick-line: var(--brick-line);
+
+  --color-night: var(--night);
+  --color-night-surface: var(--night-surface);
+  --color-night-panel: var(--night-panel);
+  --color-night-deep: var(--night-deep);
+  --color-night-rule: var(--night-rule);
+  --color-night-rule-strong: var(--night-rule-strong);
+  --color-night-ink: var(--night-ink);
+  --color-night-soft: var(--night-soft);
+  --color-night-muted: var(--night-muted);
+  --color-night-brick: var(--night-brick);
+
+  --color-btn: var(--btn);
+  --color-btn-hover: var(--btn-hover);
+  --color-btn-ink: var(--btn-ink);
+
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-good-line: var(--good-line);
+  --color-status: var(--status);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-warn-line: var(--warn-line);
+  --color-chart-bar: var(--chart-bar);
+  --color-chart-alt-a: var(--chart-alt-a);
+  --color-chart-alt-b: var(--chart-alt-b);
+  --color-chart-amber: var(--chart-amber);
+
+  /* Elevation — `shadow-chip`, `shadow-pop`, `shadow-marker`. There is no
+     sm/md/lg ramp; these three are the complete set (see elevation.md). */
+  --shadow-chip: var(--elev-chip);
+  --shadow-pop: var(--elev-pop);
+  --shadow-marker: var(--elev-marker);
+
+  /* `font-sans` / `font-mono` are aliases of the UI and data faces, so a
+     stray utility can't fall back to a face the app no longer loads. */
+  --font-sans: var(--font-plex-sans);
+  --font-mono: var(--font-plex-mono);
+
+  /* Type roles */
+  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-ui: var(--font-plex-sans), system-ui, sans-serif;
+  --font-data: var(--font-plex-mono), ui-monospace, monospace;
+}
